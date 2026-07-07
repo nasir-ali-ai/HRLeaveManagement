@@ -1,0 +1,49 @@
+<p-card header="Apply for Leave">
+  <form [formGroup]="form" (ngSubmit)="submit()" class="apply-form">
+    <div class="field">
+      <label for="leaveType">Leave Type</label>
+      <p-select
+        inputId="leaveType"
+        [options]="leaveTypes"
+        optionLabel="name"
+        optionValue="id"
+        formControlName="leaveTypeId"
+        placeholder="Select leave type"
+        [class.ng-invalid]="form.get('leaveTypeId')?.invalid && form.get('leaveTypeId')?.touched"
+      ></p-select>
+      <small class="error" *ngIf="form.get('leaveTypeId')?.invalid && form.get('leaveTypeId')?.touched">Leave type is required.</small>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="startDate">Start Date</label>
+        <p-datepicker inputId="startDate" formControlName="startDate" [showIcon]="true" dateFormat="yy-mm-dd"></p-datepicker>
+        <small class="error" *ngIf="form.get('startDate')?.invalid && form.get('startDate')?.touched">Start date is required.</small>
+      </div>
+
+      <div class="field">
+        <label for="endDate">End Date</label>
+        <p-datepicker inputId="endDate" formControlName="endDate" [showIcon]="true" dateFormat="yy-mm-dd"></p-datepicker>
+        <small class="error" *ngIf="form.get('endDate')?.invalid && form.get('endDate')?.touched">End date is required.</small>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="reason">Reason</label>
+      <textarea pTextarea inputId="reason" formControlName="reason" rows="4" placeholder="Briefly describe the reason for leave"></textarea>
+      <small class="error" *ngIf="form.get('reason')?.invalid && form.get('reason')?.touched">Reason is required.</small>
+    </div>
+
+    <div class="preview-box" *ngIf="preview">
+      <p>Requested days: <strong>{{ preview.daysRequested }}</strong> (weekends excluded)</p>
+      <p>Current balance: <strong>{{ preview.currentBalance }}</strong> day(s)</p>
+      <p-message *ngIf="!preview.hasSufficientBalance" severity="warn" text="Warning: this request exceeds your remaining leave balance."></p-message>
+      <p-message *ngIf="preview.hasOverlap" severity="warn" text="Warning: this request overlaps with an already approved leave request."></p-message>
+      <p-message *ngIf="preview.hasSufficientBalance && !preview.hasOverlap" severity="success" text="Balance looks sufficient and no conflicts detected."></p-message>
+    </div>
+
+    <div class="actions">
+      <button pButton type="submit" label="Submit Request" [loading]="submitting" icon="pi pi-send"></button>
+    </div>
+  </form>
+</p-card>

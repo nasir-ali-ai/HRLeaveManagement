@@ -1,0 +1,64 @@
+.summary-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.summary-value .unit {
+  font-size: 1rem;
+  font-weight: 400;
+  color: #64748b;
+}
+
+.summary-sub {
+  color: #64748b;
+  font-size: 0.85rem;
+  margin-top: 0.25rem;
+}
+
+.balance-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.balance-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.balance-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+}
+
+.balance-figures em {
+  color: #64748b;
+  font-style: normal;
+  margin-left: 0.35rem;
+  font-size: 0.8rem;
+}
+
+.filters-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.ml-auto {
+  margin-left: auto;
+}
+
+.mt-3 {
+  margin-top: 1rem;
+  display: block;
+}
+
+.empty-hint {
+  color: #94a3b8;
+  font-size: 0.85rem;
+}

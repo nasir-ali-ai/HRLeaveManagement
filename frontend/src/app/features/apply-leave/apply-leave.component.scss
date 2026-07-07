@@ -1,0 +1,52 @@
+.apply-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  max-width: 600px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.field-row {
+  display: flex;
+  gap: 1.5rem;
+
+  .field {
+    flex: 1;
+  }
+}
+
+label {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: #334155;
+}
+
+textarea {
+  width: 100%;
+}
+
+.error {
+  color: #dc2626;
+  font-size: 0.78rem;
+}
+
+.preview-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  font-size: 0.9rem;
+
+  p {
+    margin: 0 0 0.4rem;
+  }
+}
+
+.actions {
+  margin-top: 0.5rem;
+}

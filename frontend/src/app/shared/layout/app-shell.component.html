@@ -1,0 +1,34 @@
+<p-toast></p-toast>
+
+<header class="app-header">
+  <div class="app-header-inner">
+    <div class="brand">
+      <i class="pi pi-briefcase"></i>
+      <span>HR Leave Management</span>
+    </div>
+
+    <nav class="nav-links">
+      <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+      <a routerLink="/apply-leave" routerLinkActive="active">Apply for Leave</a>
+      <a routerLink="/approvals" routerLinkActive="active">Approvals</a>
+      <a routerLink="/leave-types" routerLinkActive="active">Leave Types (HR)</a>
+    </nav>
+
+    <div class="employee-switcher">
+      <label for="employee-select">Signed in as</label>
+      <p-select
+        inputId="employee-select"
+        [options]="employees"
+        optionLabel="fullName"
+        optionValue="id"
+        [(ngModel)]="selectedEmployeeId"
+        (onChange)="onEmployeeChange(selectedEmployeeId)"
+        placeholder="Select employee"
+      ></p-select>
+    </div>
+  </div>
+</header>
+
+<main class="page-container">
+  <router-outlet></router-outlet>
+</main>

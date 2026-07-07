@@ -1,0 +1,9 @@
+import { Component } from '@angular/core';
+import { AppShellComponent } from './shared/layout/app-shell.component';
+
+@Component({
+  selector: 'app-root',
+  imports: [AppShellComponent],
+  template: `<app-shell></app-shell>`
+})
+export class App {}

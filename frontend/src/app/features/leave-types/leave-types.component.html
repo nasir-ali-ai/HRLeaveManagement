@@ -1,0 +1,102 @@
+<p-card header="Leave Types (HR)">
+  <div class="toolbar">
+    <button pButton type="button" label="Add Leave Type" icon="pi pi-plus" (click)="openCreateDialog()"></button>
+  </div>
+
+  <p-table [value]="leaveTypes" responsiveLayout="scroll">
+    <ng-template pTemplate="header">
+      <tr>
+        <th>Name</th>
+        <th>Default Days / Year</th>
+        <th>Accrued?</th>
+        <th>Accrual Rate / Month</th>
+        <th>Actions</th>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-t>
+      <tr>
+        <td>{{ t.name }}</td>
+        <td>{{ t.defaultDays }}</td>
+        <td>{{ t.isAccrued ? 'Yes' : 'No' }}</td>
+        <td>{{ t.isAccrued ? t.accrualRatePerMonth : '-' }}</td>
+        <td>
+          <button pButton type="button" icon="pi pi-pencil" class="p-button-text p-button-sm" (click)="openEditDialog(t)"></button>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</p-card>
+
+<p-card header="Leave Settlements (Manual Balance Adjustments)" class="mt-3">
+  <form [formGroup]="settlementForm" (ngSubmit)="submitSettlement()" class="settlement-form">
+    <div class="field">
+      <label>Employee</label>
+      <p-select [options]="employees" optionLabel="fullName" optionValue="id" formControlName="employeeId" placeholder="Select employee"></p-select>
+    </div>
+    <div class="field">
+      <label>Leave Type</label>
+      <p-select [options]="leaveTypes" optionLabel="name" optionValue="id" formControlName="leaveTypeId" placeholder="Select leave type"></p-select>
+    </div>
+    <div class="field">
+      <label>Adjustment (days, use negative to deduct)</label>
+      <p-inputnumber formControlName="adjustmentDays" [showButtons]="true" [step]="0.5" mode="decimal" [minFractionDigits]="1"></p-inputnumber>
+    </div>
+    <div class="field">
+      <label>Reason</label>
+      <textarea pTextarea formControlName="reason" rows="2" placeholder="e.g. Annual reset of unused Vacation days"></textarea>
+    </div>
+    <button pButton type="submit" label="Record Settlement" icon="pi pi-save"></button>
+  </form>
+
+  <h4>Settlement History</h4>
+  <p-table [value]="settlements" [paginator]="true" [rows]="5" responsiveLayout="scroll">
+    <ng-template pTemplate="header">
+      <tr>
+        <th>Date</th>
+        <th>Employee</th>
+        <th>Leave Type</th>
+        <th>Adjustment</th>
+        <th>Reason</th>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-s>
+      <tr>
+        <td>{{ s.settlementDate | date: 'yyyy-MM-dd HH:mm' }}</td>
+        <td>{{ s.employeeName }}</td>
+        <td>{{ s.leaveTypeName }}</td>
+        <td>{{ s.adjustmentDays > 0 ? '+' : '' }}{{ s.adjustmentDays }}</td>
+        <td>{{ s.reason }}</td>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="5" class="text-center">No settlements recorded yet.</td>
+      </tr>
+    </ng-template>
+  </p-table>
+</p-card>
+
+<p-dialog header="{{ editingTypeId ? 'Edit Leave Type' : 'Add Leave Type' }}" [(visible)]="typeDialogVisible" [modal]="true" [style]="{ width: '28rem' }">
+  <form [formGroup]="typeForm" class="type-form">
+    <div class="field">
+      <label>Name</label>
+      <input pInputText formControlName="name" placeholder="e.g. Vacation" />
+    </div>
+    <div class="field">
+      <label>Default Days / Year</label>
+      <p-inputnumber formControlName="defaultDays" [showButtons]="true" mode="decimal" [minFractionDigits]="0"></p-inputnumber>
+    </div>
+    <div class="field-row">
+      <p-checkbox formControlName="isAccrued" [binary]="true" inputId="isAccrued"></p-checkbox>
+      <label for="isAccrued">Accrues monthly instead of granted upfront</label>
+    </div>
+    <div class="field" *ngIf="typeForm.value.isAccrued">
+      <label>Accrual Rate (days/month)</label>
+      <p-inputnumber formControlName="accrualRatePerMonth" [showButtons]="true" [step]="0.25" mode="decimal" [minFractionDigits]="2"></p-inputnumber>
+    </div>
+  </form>
+  <div class="dialog-actions">
+    <button pButton type="button" label="Cancel" class="p-button-text" (click)="typeDialogVisible = false"></button>
+    <button pButton type="button" label="Save" (click)="saveType()"></button>
+  </div>
+</p-dialog>

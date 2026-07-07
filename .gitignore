@@ -1,0 +1,50 @@
+# =========== .NET / Visual Studio ===========
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# =========== Node / Angular ===========
+node_modules/
+frontend/dist/
+frontend/.angular/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# =========== Environment / secrets (defense in depth) ===========
+*.env
+.env.*
+appsettings.*.local.json
+*.pfx
+*.key
+
+# =========== OS / editor ===========
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Logs
+*.log
+
+# Rider
+.idea/
+
+# Visual Studio Code
+.vscode/settings.json
+.vscode/launch.json
+.vscode/tasks.json
+
+# Publish Output
+publish/
+
+# Coverage
+coverage/
+
+# Temporary
+*.tmp
